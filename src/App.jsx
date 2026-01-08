@@ -1,13 +1,18 @@
+import { useState } from "react";
 import "./App.css";
 
 function App() {
+  const [message, setMessage] = useState("Greeting Message");
+  const handleMessage = (message) => {
+    setMessage(message);
+  };
   return (
     <div className="App">
-      <div className="greeting-container">Greeting Message</div>
+      <div className="greeting-container">{message}</div>
       <div className="buttons">
-        <button>สวัสดี!</button>
-        <button>Hi!</button>
-        <button>你好!</button>
+        <button onClick={() => handleMessage("สวัสดี!")}>สวัสดี!</button>
+        <button onClick={() => handleMessage("Hi!")}>Hi!</button>
+        <button onClick={() => handleMessage("你好!")}>你好!</button>
       </div>
     </div>
   );
